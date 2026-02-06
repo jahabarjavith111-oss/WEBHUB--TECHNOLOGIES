@@ -1,0 +1,57 @@
+name: guardian_mesh
+description: A critical safety app with zero-fail redundancy.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # State Management
+  flutter_bloc: ^8.1.3
+  equatable: ^2.0.5
+  get_it: ^7.6.6
+  
+  # Feature 1: Mesh
+  nearby_connections: ^3.2.0
+  
+  # Feature 2: Edge AI
+  tflite_flutter: ^0.10.1
+  tflite_audio: ^0.3.0
+  # Audio recording/processing for AI
+  flutter_sound_lite: ^9.2.13 
+  
+  # Feature 3: Witness
+  flutter_foreground_task: ^6.1.2
+  firebase_core: ^2.24.2
+  firebase_auth: ^4.16.0
+  firebase_storage: ^11.6.0
+  crypto: ^3.0.3 # For encryption
+  encrypt: ^5.0.3
+
+  # Feature 4: Route
+  google_maps_flutter: ^2.10.0
+  geolocator: ^10.1.0
+  
+  # Core / Utilities
+  permission_handler: ^11.1.0
+  path_provider: ^2.1.2
+  uuid: ^4.2.2
+  shared_preferences: ^2.2.2
+  flutter_secure_storage: ^9.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.1
+  bloc_test: ^9.1.5
+  mocktail: ^1.0.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/models/
+    - assets/sounds/
