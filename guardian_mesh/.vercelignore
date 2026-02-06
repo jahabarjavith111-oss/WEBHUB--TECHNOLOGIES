@@ -1,0 +1,23 @@
+# Exclude source files and heavy directories from upload
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub/
+android/
+ios/
+test/
+lib/
+web/  # Using build/web instead of source web
+
+# Exclude config files not needed for serving
+pubspec.yaml
+pubspec.lock
+analysis_options.yaml
+README.md
+*.iml
+.metadata
+.gitignore
+
+# IMPORTANT: Do NOT exclude 'build/' 
+# We explicitly want to upload the build artifacts
