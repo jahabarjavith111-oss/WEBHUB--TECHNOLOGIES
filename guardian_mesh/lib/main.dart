@@ -13,8 +13,7 @@ import 'package:guardian_mesh/features/mesh/domain/mesh_repository.dart';
 // TO FIX build errors on web, we must normally use conditional exports.
 // For this step, we will use a pragmatic approach: The user wants "Web App". 
 // We will simply guard the initialization logic. Ideally, the imports themselves need `if (dart.library.io)`.
-import 'package:guardian_mesh/features/mesh/data/nearby_mesh_repository.dart';
-import 'package:guardian_mesh/features/mesh/data/web_mesh_repository.dart';
+import 'package:guardian_mesh/features/mesh/data/mesh_provider.dart';
 
 import 'package:guardian_mesh/features/mesh/presentation/bloc/mesh_bloc.dart';
 import 'package:guardian_mesh/features/mesh/presentation/mesh_screen.dart';
@@ -46,20 +45,13 @@ void main() async {
     webProvider: ReCaptchaEnterpriseProvider('recaptcha-key'),
   );
   
-  MeshRepository meshRepository;
+  // Platform-agnostic initialization via Factory/Switch pattern
+  meshRepository = getMeshRepository(); 
   EdgeAIProcessor edgeAIProcessor = EdgeAIProcessor();
   
-  if (!kIsWeb) {
-    // MOBILE / DESKTOP
-    await BackgroundService.init();
-    meshRepository = NearbyMeshRepository();
-    await edgeAIProcessor.initialize();
-  } else {
-    // WEB
-    debugPrint("Running in Web Mode: Background/Mesh Services Disabled.");
-    meshRepository = WebMeshRepository();
-    // EdgeAI on Web requires WASM or specific setup, skipping for "Dashboard" mode
-  }
+  // Safe to call on all platforms now (Web Stubs handle "no-op")
+  await BackgroundService.init(); 
+  await edgeAIProcessor.initialize();
 
   // 1. Create Core Services
   final encryptionService = EncryptionService();
